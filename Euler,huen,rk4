@@ -1,0 +1,92 @@
+#Eulers Method
+# Differential equation
+def f(x, y):
+    return x+y
+
+
+# Manual input
+x = float(input("Enter initial x: "))
+y = float(input("Enter initial y: "))
+h = float(input("Enter step size: "))
+end = float(input("Enter final x: "))
+
+steps = int((end-x)/h)
+
+print("x          y")
+print(x, "    ", y)
+
+# Euler method
+for i in range(steps):
+
+    y_new = y+h*f(x, y)
+
+    x = x+h
+    y = y_new
+
+    print(x, "    ", y)
+
+Heun's Method
+
+def f(x, y):
+    return x+y
+
+
+# Manual input
+x = float(input("Enter initial x: "))
+y = float(input("Enter initial y: "))
+h = float(input("Enter step size: "))
+end = float(input("Enter final x: "))
+
+steps = int((end-x)/h)
+
+print("x          y")
+print(x, "    ", y)
+
+# Heun method
+for i in range(steps):
+
+    # Predictor
+    yp = y+h*f(x, y)
+
+    # Corrector
+    y_new = y+(h/2)*(f(x, y)+f(x+h, yp))
+
+    x = x+h
+    y = y_new
+
+    print(x, "    ", y)
+
+Runge-Kutta Fourth Order (RK4)
+
+def f(x, y):
+    return x+y
+
+
+# Manual input
+x = float(input("Enter initial x: "))
+y = float(input("Enter initial y: "))
+h = float(input("Enter step size: "))
+end = float(input("Enter final x: "))
+
+steps = int((end-x)/h)
+
+print("x          y")
+print(x, "    ", y)
+
+# RK4 method
+for i in range(steps):
+
+    k1 = h*f(x, y)
+
+    k2 = h*f(x+h/2, y+k1/2)
+
+    k3 = h*f(x+h/2, y+k2/2)
+
+    k4 = h*f(x+h, y+k3)
+
+    y_new = y+(k1+2*k2+2*k3+k4)/6
+
+    x = x+h
+    y = y_new
+
+    print(x, "    ", y)
